@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://bvp0oy6d34s7n"]
+
+[ext_resource type="Script" uid="uid://oj7hj4kgw31t" path="res://survivor_game.gd" id="1_kbdm8"]
+[ext_resource type="PackedScene" uid="uid://c1sx7bic4uhdj" path="res://player.tscn" id="1_wkcnj"]
+[ext_resource type="PackedScene" uid="uid://dq3r015sr1uql" path="res://pine_tree.tscn" id="2_8id3q"]
+
+[sub_resource type="Curve2D" id="Curve2D_5mrb7"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -126, -146, 0, 0, 0, 0, 2180.544, -151.03741, 0, 0, 0, 0, 2191.3582, 1337.015, 0, 0, 0, 0, -174, 1335, 0, 0, 0, 0, -184.81418, 1335.0001, 0, 0, 0, 0, -128.77702, -146)
+}
+point_count = 6
+
+[node name="Game" type="Node2D" unique_id=1661537574]
+y_sort_enabled = true
+script = ExtResource("1_kbdm8")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1526019935]
+layer = -1
+follow_viewport_scale = 164.617
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1430851004]
+offset_right = 1961.0
+offset_bottom = 1138.0
+
+[node name="Player" parent="." unique_id=429511553 instance=ExtResource("1_wkcnj")]
+position = Vector2(1077, 562)
+
+[node name="Path2D" type="Path2D" parent="Player" unique_id=291438849]
+position = Vector2(-1074.0103, -552.0844)
+scale = Vector2(1.0171821, 0.9925726)
+curve = SubResource("Curve2D_5mrb7")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Player/Path2D" unique_id=1983924432]
+unique_name_in_owner = true
+position = Vector2(-128.77704, -145.99998)
+rotation = -1.532977
+progress = 7652.8896
+
+[node name="PineTree" parent="." unique_id=1521955183 instance=ExtResource("2_8id3q")]
+position = Vector2(1233, 924)
+
+[node name="PineTree2" parent="." unique_id=290222917 instance=ExtResource("2_8id3q")]
+position = Vector2(648, 313)
+
+[node name="PineTree3" parent="." unique_id=1810471231 instance=ExtResource("2_8id3q")]
+position = Vector2(364, 801)
+
+[node name="PineTree4" parent="." unique_id=800553532 instance=ExtResource("2_8id3q")]
+position = Vector2(1595, 373)
+
+[node name="Timer" type="Timer" parent="." unique_id=1274168785]
+wait_time = 0.3
+autostart = true
+
+[node name="GameOver" type="CanvasLayer" parent="." unique_id=177130921]
+unique_name_in_owner = true
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="GameOver" unique_id=1173965340]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.4862745)
+
+[node name="Label" type="Label" parent="GameOver/ColorRect" unique_id=987757193]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -46.0
+offset_top = -11.5
+offset_right = 46.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 156
+text = "Game Over!"
+
+[connection signal="health_depleted" from="Player" to="." method="_on_player_health_depleted"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

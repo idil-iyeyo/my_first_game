@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://dq3r015sr1uql"]
+
+[ext_resource type="Texture2D" uid="uid://dk5b8a84a6n2h" path="res://characters/ground_shadow.png" id="1_usc5w"]
+[ext_resource type="Texture2D" uid="uid://bql1cc345qv7d" path="res://trees/pine_tree.png" id="2_ff3rl"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ikdqj"]
+radius = 20.024984
+
+[node name="PineTree" type="StaticBody2D" unique_id=1521955183]
+
+[node name="GroundShadow" type="Sprite2D" parent="." unique_id=909485309]
+modulate = Color(0.5914518, 0.7608986, 0.7408116, 1)
+position = Vector2(0, 10)
+scale = Vector2(0.72671366, 0.6105768)
+texture = ExtResource("1_usc5w")
+
+[node name="PineTree" type="Sprite2D" parent="." unique_id=1220578619]
+position = Vector2(0, -59)
+texture = ExtResource("2_ff3rl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1706196894]
+shape = SubResource("CircleShape2D_ikdqj")
